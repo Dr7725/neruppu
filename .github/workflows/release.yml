@@ -1,4 +1,4 @@
-name: Generate Signed Release APK
+name: Generate Release APK (No Sign for Test)
 
 on:
   push:
@@ -6,12 +6,13 @@ on:
       - main
     paths-ignore:
       - 'README.md'
+  workflow_dispatch: # 增加这个，以后可以手动点运行
 
 jobs:
   build:
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: read
 
     steps:
       - uses: actions/checkout@v4
@@ -29,31 +30,8 @@ jobs:
       - name: Build Release APK
         run: ./gradlew :app:assembleRelease
 
-      - name: Sign APK
-        uses: r0adkll/sign-android-release@v1
-        id: sign_app
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
-          releaseDirectory: app/build/outputs/apk/release
-          signingKeyBase64: ${{ secrets.SIGNING_KEY }}
-          alias: ${{ secrets.ALIAS }}
-          keyStorePassword: ${{ secrets.KEY_STORE_PASSWORD }}
-          keyPassword: ${{ secrets.KEY_PASSWORD }}
-        env:
-          BUILD_TOOLS_VERSION: "34.0.0"
-
-      - name: Generate Release Tag
-        id: tag
-        run: echo "tag_name=v$(date +'%y.%V')" >> $GITHUB_OUTPUT
-
-      - name: Rename APK for Release
-        run: |
-          mv ${{ steps.sign_app.outputs.signedReleaseFile }} app/build/outputs/apk/release/neruppu-release-${{ steps.tag.outputs.tag_name }}.apk
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ steps.tag.outputs.tag_name }}
-          name: ${{ steps.tag.outputs.tag_name }}
-          files: app/build/outputs/apk/release/neruppu-release-${{ steps.tag.outputs.tag_name }}.apk
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: neruppu-apk
+          path: app/build/outputs/apk/release/*.apk
