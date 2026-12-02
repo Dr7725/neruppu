@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Neruppu</string>
+    <string name="dashboard_live_sensors">传感器实时状态</string>
+    <string name="dashboard_stop_monitoring">停止监控</string>
+    <string name="dashboard_start_guarding">开始守护</string>
+    <string name="dashboard_brand_neru">neru</string>
+    <string name="dashboard_brand_ppu">ppu</string>
+    <string name="dashboard_device_is">设备状态：</string>
+    <string name="dashboard_guarding">守护中</string>
+    <string name="dashboard_idle">空闲</string>
+    <string name="dashboard_all_sensors_live">全部传感器在线</string>
+    <string name="dashboard_monitoring_off">监控已关闭</string>
+    <string name="dashboard_never_guarded">从未守护</string>
+    <string name="dashboard_last_guarded">上次守护时间</string>
+    <string name="dashboard_last_guarded_min">上次守护时长</string>
+    <string name="nav_home">首页</string>
+    <string name="nav_events">事件记录</string>
+    <string name="nav_settings">设置</string>
+</resources>
