@@ -27,4 +27,57 @@
     <string name="permission_denied_title">Permissions Denied</string>
     <string name="permission_denied_message">Neruppu cannot function without camera and microphone access. Please enable them in app settings.</string>
     <string name="permission_open_settings">Open Settings</string>
+     <!-- Settings Screen -->
+     <string name="section_sensors">Sensors</string>
+     <string name="motion_detection">Motion detection</string>
+     <string name="motion_detection_sub">CameraX analysis</string>
+     <string name="acoustic_monitor">Acoustic monitor</string>
+     <string name="acoustic_monitor_sub">Mic level tracking</string>
+     <string name="luminosity">Luminosity</string>
+     <string name="luminosity_sub">Ambient light sensor</string>
+     <string name="section_sensitivity">Sensitivity</string>
+     <string name="motion_threshold">Motion threshold</string>
+     <string name="low">Low</string>
+     <string name="medium">Medium</string>
+     <string name="high">High</string>
+     <string name="sound_threshold">Sound threshold</string>
+     <string name="section_notifications">Notifications</string>
+     <string name="push_alerts">Push alerts</string>
+     <string name="push_alerts_sub">On every event</string>
+     <string name="save_photos">Save photos</string>
+     <string name="save_photos_sub">On motion trigger</string>
+     <string name="section_log_deletion">Log deletion</string>
+     <string name="delete_password">Delete password</string>
+     <string name="delete_password_set_desc">Set a password to enable clearing</string>
+     <string name="delete_password_required_desc">Required before clearing events and media</string>
+     <string name="btn_set">Set</string>
+     <string name="btn_change">Change</string>
+     <string name="btn_remove">Remove</string>
+     <string name="btn_cancel">Cancel</string>
+     <string name="section_integrations">Integrations</string>
+     <string name="telegram_alerts">Telegram Alerts</string>
+     <string name="matrix_alerts">Matrix Alerts</string>
+     <string name="configured">Configured</string>
+     <string name="not_configured">Not configured</string>
+     <!-- Password Dialog -->
+     <string name="dialog_set_del_pw_title">Set delete password</string>
+     <string name="dialog_set_del_pw_desc">This password is required every time logs and media are cleared.</string>
+     <string name="dialog_change_del_pw_title">Change delete password</string>
+     <string name="dialog_change_del_pw_desc">Enter the current password, then set the new password.</string>
+     <string name="dialog_remove_del_pw_title">Remove delete password</string>
+     <string name="dialog_remove_del_pw_desc">Removing this password will block log and media deletion until a new password is set.</string>
+     <string name="label_new_password">New password</string>
+     <string name="label_confirm_password">Confirm password</string>
+     <string name="label_current_password">Current password</string>
+     <string name="action_set_password">Set password</string>
+     <string name="action_change_password">Change password</string>
+     <string name="action_remove_password">Remove password</string>
+     <!-- Integration form -->
+     <string name="label_bot_token">Bot Token</string>
+     <string name="label_chat_id">Chat ID</string>
+     <string name="label_homeserver_url">Homeserver URL</string>
+     <string name="label_room_id">Room ID</string>
+     <string name="label_access_token">Access Token</string>
+     <string name="telegram_desc">Provide Telegram bot credentials to receive real-time alerts. Use @BotFather to create a bot.</string>
+     <string name="matrix_desc">Provide Matrix credentials to receive real-time alerts on other devices.</string>
 </resources>
