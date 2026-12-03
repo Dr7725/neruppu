@@ -1,5 +1,5 @@
 name: Generate Release APK (No Sign for Test)
- on:
+on:
    push:
      branches:
        - main
