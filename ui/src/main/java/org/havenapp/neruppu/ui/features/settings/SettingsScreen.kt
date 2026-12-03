@@ -12,9 +12,8 @@
  * GNU General Public License for more details.
  *
  * You should have received a copy of the GNU General Public License
- * along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ * along with this program.  If not, see <https://www.gnu.org/licenses />.
  */
-
 package org.havenapp.neruppu.ui.features.settings
 
 import androidx.compose.foundation.background
@@ -82,6 +81,8 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.res.stringResource
+import org.havenapp.neruppu.R
 import androidx.hilt.navigation.compose.hiltViewModel
 import org.havenapp.neruppu.core.ui.theme.BackgroundPrimary
 import org.havenapp.neruppu.core.ui.theme.BackgroundSecondary
@@ -115,7 +116,6 @@ fun SettingsScreen(
     matrixViewModel: MatrixSettingsViewModel = hiltViewModel(),
     deletePasswordViewModel: DeletePasswordSettingsViewModel = hiltViewModel()
 ) {
-
     val telegramUiState by telegramViewModel.uiState.collectAsState()
     val matrixUiState by matrixViewModel.uiState.collectAsState()
     val deletePasswordUiState by deletePasswordViewModel.uiState.collectAsState()
@@ -123,7 +123,8 @@ fun SettingsScreen(
     val snackbarHostState = remember { SnackbarHostState() }
 
     var showTelegramConfig by remember { mutableStateOf(false) }
-    var showMatrixConfig by remember { mutableStateOf(false) }
+    // Matrix UI已屏蔽
+    // var showMatrixConfig by remember { mutableStateOf(false) }
     var showSetupPasswordDialog by remember { mutableStateOf(false) }
     var showChangePasswordDialog by remember { mutableStateOf(false) }
     var showRemovePasswordDialog by remember { mutableStateOf(false) }
@@ -146,41 +147,44 @@ fun SettingsScreen(
 
     val telegramFields = listOf(
         IntegrationField(
-            label = "Bot Token",
+            label = stringResource(R.string.label_bot_token),
             placeholder = "123456:ABC-DEF...",
             value = telegramUiState.botToken,
             onValueChange = telegramViewModel::onTokenChange,
             isPassword = true
         ),
         IntegrationField(
-            label = "Chat ID",
+            label = stringResource(R.string.label_chat_id),
             placeholder = "123456789",
             value = telegramUiState.chatId,
             onValueChange = telegramViewModel::onChatIdChange
         )
     )
 
+    // Matrix表单已屏蔽
+    /*
     val matrixFields = listOf(
         IntegrationField(
-            label = "Homeserver URL",
+            label = stringResource(R.string.label_homeserver_url),
             placeholder = "https://matrix.org",
             value = matrixUiState.homeserverUrl,
             onValueChange = matrixViewModel::onHomeserverChange
         ),
         IntegrationField(
-            label = "Room ID",
+            label = stringResource(R.string.label_room_id),
             placeholder = "!abc123:matrix.org",
             value = matrixUiState.roomId,
             onValueChange = matrixViewModel::onRoomIdChange
         ),
         IntegrationField(
-            label = "Access Token",
+            label = stringResource(R.string.label_access_token),
             placeholder = "syt_...",
             value = matrixUiState.accessToken,
             onValueChange = matrixViewModel::onTokenChange,
             isPassword = true
         )
     )
+    */
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -192,40 +196,39 @@ fun SettingsScreen(
                 .fillMaxSize()
                 .padding(innerPadding)
         ) {
-            ScreenHeader(title = "Settings")
-
+            ScreenHeader(title = stringResource(R.string.nav_settings))
             Column(
                 modifier = Modifier
                     .fillMaxSize()
                     .verticalScroll(rememberScrollState())
                     .padding(12.dp)
             ) {
-                SectionTitle("Sensors")
+                SectionTitle(stringResource(R.string.section_sensors))
                 SettingsList {
                     SettingRow(
                         icon = Icons.Default.CameraAlt,
-                        label = "Motion detection",
-                        subLabel = "CameraX analysis",
+                        label = stringResource(R.string.motion_detection),
+                        subLabel = stringResource(R.string.motion_detection_sub),
                         checked = motionEnabled,
                         onCheckedChange = onMotionToggle
                     )
                     SettingRow(
                         icon = Icons.Default.Mic,
-                        label = "Acoustic monitor",
-                        subLabel = "Mic level tracking",
+                        label = stringResource(R.string.acoustic_monitor),
+                        subLabel = stringResource(R.string.acoustic_monitor_sub),
                         checked = soundEnabled,
                         onCheckedChange = onSoundToggle
                     )
                     SettingRow(
                         icon = Icons.Default.WbSunny,
-                        label = "Luminosity",
-                        subLabel = "Ambient light sensor",
+                        label = stringResource(R.string.luminosity),
+                        subLabel = stringResource(R.string.luminosity_sub),
                         checked = lightEnabled,
                         onCheckedChange = onLightToggle
                     )
                 }
 
-                SectionTitle("Sensitivity")
+                SectionTitle(stringResource(R.string.section_sensitivity))
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -234,15 +237,15 @@ fun SettingsScreen(
                         .padding(12.dp)
                 ) {
                     SliderWrap(
-                        label = "Motion threshold",
+                        label = stringResource(R.string.motion_threshold),
                         value = motionSensitivity,
                         onValueChange = onMotionSensitivityChange,
-                        displayValue = if (motionSensitivity < 0.3f) "Low" else if (motionSensitivity < 0.7f) "Medium" else "High",
+                        displayValue = if (motionSensitivity < 0.3f) stringResource(R.string.low) else if (motionSensitivity < 0.7f) stringResource(R.string.medium) else stringResource(R.string.high),
                         color = NeruppuOrange
                     )
                     Spacer(modifier = Modifier.height(14.dp))
                     SliderWrap(
-                        label = "Sound threshold",
+                        label = stringResource(R.string.sound_threshold),
                         value = soundThreshold,
                         onValueChange = onSoundThresholdChange,
                         displayValue = "${(soundThreshold * 100).toInt()} dB",
@@ -250,25 +253,25 @@ fun SettingsScreen(
                     )
                 }
 
-                SectionTitle("Notifications")
+                SectionTitle(stringResource(R.string.section_notifications))
                 SettingsList {
                     SettingRow(
                         icon = Icons.Default.Notifications,
-                        label = "Push alerts",
-                        subLabel = "On every event",
+                        label = stringResource(R.string.push_alerts),
+                        subLabel = stringResource(R.string.push_alerts_sub),
                         checked = pushAlerts,
                         onCheckedChange = onPushAlertsToggle
                     )
                     SettingRow(
                         icon = Icons.Default.Photo,
-                        label = "Save photos",
-                        subLabel = "On motion trigger",
+                        label = stringResource(R.string.save_photos),
+                        subLabel = stringResource(R.string.save_photos_sub),
                         checked = savePhotos,
                         onCheckedChange = onSavePhotosToggle
                     )
                 }
 
-                SectionTitle("Log deletion")
+                SectionTitle(stringResource(R.string.section_log_deletion))
                 DeletePasswordManagementRow(
                     hasPassword = deletePasswordUiState.hasPassword,
                     onSetClick = { showSetupPasswordDialog = true },
@@ -276,43 +279,46 @@ fun SettingsScreen(
                     onRemoveClick = { showRemovePasswordDialog = true }
                 )
 
-                SectionTitle("Integrations")
+                SectionTitle(stringResource(R.string.section_integrations))
                 SettingsList {
                     IntegrationSettingRow(
                         icon = Icons.Default.Send,
-                        label = "Telegram Alerts",
+                        label = stringResource(R.string.telegram_alerts),
                         isConfigured = telegramUiState.isSaved,
                         onClick = { showTelegramConfig = true }
                     )
+                    // Matrix入口注释隐藏
+                    /*
                     IntegrationSettingRow(
                         icon = Icons.Default.Message,
-                        label = "Matrix Alerts",
+                        label = stringResource(R.string.matrix_alerts),
                         isConfigured = matrixUiState.isSaved,
                         onClick = { showMatrixConfig = true }
                     )
+                    */
                 }
             }
         }
     }
 
     PasswordManagementDialog(
-        title = "Set delete password",
-        description = "This password is required every time logs and media are cleared.",
+        title = stringResource(R.string.dialog_set_del_pw_title),
+        description = stringResource(R.string.dialog_set_del_pw_desc),
         fields = listOf(
             PasswordField(
-                label = "New password",
+                label = stringResource(R.string.label_new_password),
                 value = setupNewPassword,
                 onValueChange = { setupNewPassword = it },
                 isPassword = true
             ),
             PasswordField(
-                label = "Confirm password",
+                label = stringResource(R.string.label_confirm_password),
                 value = setupConfirmPassword,
                 onValueChange = { setupConfirmPassword = it },
                 isPassword = true
             )
         ),
-        confirmText = "Set password",
+        confirmText = stringResource(R.string.action_set_password),
         isVisible = showSetupPasswordDialog,
         onConfirm = {
             deletePasswordViewModel.setPassword(setupNewPassword, setupConfirmPassword) {
@@ -329,29 +335,29 @@ fun SettingsScreen(
     )
 
     PasswordManagementDialog(
-        title = "Change delete password",
-        description = "Enter the current password, then set the new password.",
+        title = stringResource(R.string.dialog_change_del_pw_title),
+        description = stringResource(R.string.dialog_change_del_pw_desc),
         fields = listOf(
             PasswordField(
-                label = "Current password",
+                label = stringResource(R.string.label_current_password),
                 value = changeCurrentPassword,
                 onValueChange = { changeCurrentPassword = it },
                 isPassword = true
             ),
             PasswordField(
-                label = "New password",
+                label = stringResource(R.string.label_new_password),
                 value = changeNewPassword,
                 onValueChange = { changeNewPassword = it },
                 isPassword = true
             ),
             PasswordField(
-                label = "Confirm password",
+                label = stringResource(R.string.label_confirm_password),
                 value = changeConfirmPassword,
                 onValueChange = { changeConfirmPassword = it },
                 isPassword = true
             )
         ),
-        confirmText = "Change password",
+        confirmText = stringResource(R.string.action_change_password),
         isVisible = showChangePasswordDialog,
         onConfirm = {
             deletePasswordViewModel.changePassword(changeCurrentPassword, changeNewPassword, changeConfirmPassword) {
@@ -370,17 +376,17 @@ fun SettingsScreen(
     )
 
     PasswordManagementDialog(
-        title = "Remove delete password",
-        description = "Removing this password will block log and media deletion until a new password is set.",
+        title = stringResource(R.string.dialog_remove_del_pw_title),
+        description = stringResource(R.string.dialog_remove_del_pw_desc),
         fields = listOf(
             PasswordField(
-                label = "Current password",
+                label = stringResource(R.string.label_current_password),
                 value = removeCurrentPassword,
                 onValueChange = { removeCurrentPassword = it },
                 isPassword = true
             )
         ),
-        confirmText = "Remove password",
+        confirmText = stringResource(R.string.action_remove_password),
         isVisible = showRemovePasswordDialog,
         onConfirm = {
             deletePasswordViewModel.removePassword(removeCurrentPassword) {
@@ -401,9 +407,11 @@ fun SettingsScreen(
         uiState = telegramUiState,
         actions = telegramViewModel,
         fields = telegramFields,
-        descriptionText = "Provide Telegram bot credentials to receive real-time alerts. Use @BotFather to create a bot."
+        descriptionText = stringResource(R.string.telegram_desc)
     )
 
+    // Matrix配置弹窗注释屏蔽
+    /*
     IntegrationConfigPopup(
         integrationType = IntegrationType.MATRIX,
         isVisible = showMatrixConfig,
@@ -411,8 +419,9 @@ fun SettingsScreen(
         uiState = matrixUiState,
         actions = matrixViewModel,
         fields = matrixFields,
-        descriptionText = "Provide Matrix credentials to receive real-time alerts on other devices."
+        descriptionText = stringResource(R.string.matrix_desc)
     )
+    */
 }
 
 @Composable
@@ -437,22 +446,20 @@ fun DeletePasswordManagementRow(
             tint = if (hasPassword) NeruppuGreen else TextSecondary,
             modifier = Modifier.size(24.dp)
         )
-
         Column(modifier = Modifier.weight(1f)) {
             Text(
-                "Delete password",
+                stringResource(R.string.delete_password),
                 color = TextPrimary,
                 style = MaterialTheme.typography.bodyMedium,
                 fontWeight = FontWeight.Medium
             )
             Text(
-                if (hasPassword) "Required before clearing events and media" else "Set a password to enable clearing",
+                if (hasPassword) stringResource(R.string.delete_password_required_desc) else stringResource(R.string.delete_password_set_desc),
                 color = TextSecondary,
                 style = MaterialTheme.typography.bodySmall
             )
         }
     }
-
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -466,261 +473,9 @@ fun DeletePasswordManagementRow(
             shape = RoundedCornerShape(8.dp),
             colors = ButtonDefaults.buttonColors(containerColor = NeruppuOrange)
         ) {
-            Text("Set", fontWeight = FontWeight.SemiBold)
+            Text(stringResource(R.string.btn_set), fontWeight = FontWeight.SemiBold)
         }
         Button(
             onClick = onChangeClick,
             enabled = hasPassword,
-            modifier = Modifier.weight(1f),
-            shape = RoundedCornerShape(8.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = NeruppuBlue)
-        ) {
-            Text("Change", fontWeight = FontWeight.SemiBold)
-        }
-        OutlinedButton(
-            onClick = onRemoveClick,
-            enabled = hasPassword,
-            modifier = Modifier.weight(1f),
-            shape = RoundedCornerShape(8.dp),
-            colors = ButtonDefaults.outlinedButtonColors(contentColor = NeruppuRed),
-            border = androidx.compose.foundation.BorderStroke(1.dp, if (hasPassword) NeruppuRed else BorderTertiary)
-        ) {
-            Text("Remove", fontWeight = FontWeight.SemiBold)
-        }
-    }
-}
-
-data class PasswordField(
-    val label: String,
-    val value: String,
-    val onValueChange: (String) -> Unit,
-    val isPassword: Boolean = true
-)
-
-@Composable
-fun PasswordManagementDialog(
-    title: String,
-    description: String,
-    fields: List<PasswordField>,
-    confirmText: String,
-    isVisible: Boolean,
-    onConfirm: () -> Unit,
-    onDismiss: () -> Unit
-) {
-    if (!isVisible) return
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.headlineSmall,
-                color = TextPrimary
-            )
-        },
-        text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(
-                    text = description,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = TextSecondary
-                )
-                fields.forEach { field ->
-                    OutlinedTextField(
-                        value = field.value,
-                        onValueChange = field.onValueChange,
-                        label = { Text(field.label, color = TextSecondary) },
-                        singleLine = true,
-                        visualTransformation = if (field.isPassword) PasswordVisualTransformation() else VisualTransformation.None,
-                        modifier = Modifier.fillMaxWidth(),
-                        shape = RoundedCornerShape(8.dp),
-                        colors = OutlinedTextFieldDefaults.colors(
-                            focusedTextColor = TextPrimary,
-                            unfocusedTextColor = TextPrimary,
-                            cursorColor = NeruppuOrange,
-                            focusedBorderColor = NeruppuOrange,
-                            unfocusedBorderColor = BorderTertiary,
-                            unfocusedContainerColor = Color.White,
-                            focusedContainerColor = Color.White
-                        )
-                    )
-                }
-            }
-        },
-        confirmButton = {
-            Button(
-                onClick = onConfirm,
-                enabled = fields.all { it.value.isNotBlank() },
-                shape = RoundedCornerShape(8.dp),
-                colors = if (confirmText == "Remove password") {
-                    ButtonDefaults.buttonColors(containerColor = NeruppuRed)
-                } else {
-                    ButtonDefaults.buttonColors(containerColor = NeruppuOrange)
-                }
-            ) {
-                Text(confirmText, fontWeight = FontWeight.Bold)
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Cancel", color = TextSecondary)
-            }
-        },
-        containerColor = Color.White,
-        shape = RoundedCornerShape(16.dp)
-    )
-}
-
-@Composable
-fun IntegrationSettingRow(
-    icon: ImageVector,
-    label: String,
-    isConfigured: Boolean,
-    onClick: () -> Unit
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .background(BackgroundSecondary, RoundedCornerShape(12.dp))
-            .border(0.5.dp, BorderTertiary, RoundedCornerShape(12.dp))
-            .padding(horizontal = 12.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            icon,
-            contentDescription = null,
-            tint = if (isConfigured) NeruppuGreen else TextSecondary,
-            modifier = Modifier.size(20.dp)
-        )
-        Spacer(modifier = Modifier.width(12.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(label, color = TextPrimary, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-            Text(
-                if (isConfigured) "Configured" else "Not configured",
-                color = if (isConfigured) NeruppuGreen else TextSecondary,
-                style = MaterialTheme.typography.bodySmall
-            )
-        }
-        Icon(
-            Icons.Default.ChevronRight,
-            contentDescription = null,
-            tint = TextSecondary,
-            modifier = Modifier.size(20.dp)
-        )
-    }
-}
-
-@Composable
-fun SectionTitle(text: String) {
-    Text(
-        text = text.uppercase(),
-        color = TextSecondary,
-        style = MaterialTheme.typography.labelMedium,
-        letterSpacing = 1.2.sp,
-        modifier = Modifier.padding(top = 16.dp, bottom = 8.dp)
-    )
-}
-
-@Composable
-fun SettingsList(content: @Composable ColumnScope.() -> Unit) {
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(6.dp),
-        content = content
-    )
-}
-
-@Composable
-fun SettingRow(
-    icon: ImageVector,
-    label: String,
-    subLabel: String,
-    checked: Boolean,
-    onCheckedChange: (Boolean) -> Unit
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(BackgroundSecondary, RoundedCornerShape(12.dp))
-            .border(0.5.dp, BorderTertiary, RoundedCornerShape(12.dp))
-            .padding(horizontal = 12.dp, vertical = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Icon(
-            icon,
-            contentDescription = null,
-            tint = TextSecondary,
-            modifier = Modifier.size(20.dp)
-        )
-        Spacer(modifier = Modifier.width(12.dp))
-        Column(modifier = Modifier.weight(1f)) {
-            Text(label, color = TextPrimary, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
-            Text(subLabel, color = TextSecondary, style = MaterialTheme.typography.bodySmall)
-        }
-        androidx.compose.material3.Switch(
-            checked = checked,
-            onCheckedChange = onCheckedChange,
-            colors = androidx.compose.material3.SwitchDefaults.colors(
-                checkedThumbColor = Color.White,
-                checkedTrackColor = NeruppuOrange,
-                uncheckedThumbColor = TextSecondary,
-                uncheckedTrackColor = BackgroundSecondary,
-                uncheckedBorderColor = BorderTertiary
-            ),
-            modifier = Modifier.scale(0.8f)
-        )
-    }
-}
-
-@Composable
-fun SliderWrap(
-    label: String,
-    value: Float,
-    onValueChange: (Float) -> Unit,
-    displayValue: String,
-    color: Color
-) {
-    Column {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text(label, color = TextSecondary, style = MaterialTheme.typography.labelMedium)
-            Text(displayValue, color = color, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Medium)
-        }
-        androidx.compose.material3.Slider(
-            value = value,
-            onValueChange = onValueChange,
-            colors = androidx.compose.material3.SliderDefaults.colors(
-                thumbColor = Color.White,
-                activeTrackColor = color,
-                inactiveTrackColor = BorderTertiary
-            ),
-            modifier = Modifier.height(24.dp)
-        )
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-fun SettingsScreenPreview() {
-    NeruppuTheme {
-        SettingsScreen(
-            motionEnabled = true,
-            onMotionToggle = {},
-            soundEnabled = true,
-            onSoundToggle = {},
-            lightEnabled = false,
-            onLightToggle = {},
-            motionSensitivity = 0.5f,
-            onMotionSensitivityChange = {},
-            soundThreshold = 0.6f,
-            onSoundThresholdChange = {},
-            pushAlerts = true,
-            onPushAlertsToggle = {},
-            savePhotos = true,
-            onSavePhotosToggle = {}
-        )
-    }
-}
+        
