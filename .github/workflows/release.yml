@@ -5,7 +5,7 @@ name: Generate Release APK (No Sign for Test)
        - main
      paths-ignore:
        - 'README.md'
-   workflow_dispatch: # 增加这个，以后可以手动点运行
+   workflow_dispatch:
  jobs:
    build:
      runs-on: ubuntu-latest
