@@ -31,11 +31,20 @@ class EventNotificationWorker(
 ) : CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
-        val eventType = inputData.getString("event_type") ?: "Unknown"
+        val eventType = inputData.getString("event_type") ?: "未知"
         val description = inputData.getString("description") ?: ""
+        val eventTypeText = when (eventType) {
+            "CAMERA_MOTION" -> "检测到移动"
+            "MICROPHONE" -> "突发大声响"
+            "LIGHT" -> "光照变化"
+            "ACCELEROMETER" -> "检测到物理移动"
+            "BAROMETER" -> "气压变化"
+            "POWER" -> "电源事件"
+            else -> eventType
+        }
 
         val notification = NotificationCompat.Builder(applicationContext, MonitoringService.CHANNEL_ID)
-            .setContentTitle("Security Event: $eventType")
+            .setContentTitle("安全事件：$eventTypeText")
             .setContentText(description)
             .setSmallIcon(R.drawable.ic_stat_security)
             .setPriority(NotificationCompat.PRIORITY_HIGH)

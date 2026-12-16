@@ -99,7 +99,7 @@ class TelegramSettingsViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = true, testStatus = null) }
             val payload = AlertPayload.TextAlert(
                 sensorType = SensorType.POWER,
-                message = "This is a test message from Neruppu to verify your connection.",
+                message = "这是 Neruppu 发送的测试消息，用于验证连接是否正常。",
                 timestamp = System.currentTimeMillis()
             )
             val result = alertTransport.send(payload)
@@ -108,7 +108,7 @@ class TelegramSettingsViewModel @Inject constructor(
                     isLoading = false,
                     testStatus = TestStatus(
                         success = result.isSuccess,
-                        error = if (result.isSuccess) "Mock message sent!" else result.exceptionOrNull()?.message
+                        error = if (result.isSuccess) "测试消息已发送！" else result.exceptionOrNull()?.message
                     )
                 )
             }

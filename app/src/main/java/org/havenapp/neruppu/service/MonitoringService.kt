@@ -311,7 +311,7 @@ class MonitoringService : LifecycleService() {
             "TRIGGER_MOTION_EVENT" -> {
                 val level = intent.getDoubleExtra("motion_level", 0.0)
                 serviceScope.launch {
-                    handleEvent(SensorType.CAMERA_MOTION, "Camera motion detected: Level ${String.format("%.2f", level)}")
+                    handleEvent(SensorType.CAMERA_MOTION, "检测到相机画面移动：强度 ${String.format("%.2f", level)}")
                 }
             }
         }
@@ -380,7 +380,7 @@ class MonitoringService : LifecycleService() {
                     if (_isMonitoring.value && level > 15.0) {
                         Log.v("MonitoringService", "THRESHOLD EXCEEDED: $level")
                         serviceScope.launch {
-                            handleEvent(SensorType.CAMERA_MOTION, "Camera motion detected: Level ${String.format("%.2f", level)}")
+                            handleEvent(SensorType.CAMERA_MOTION, "检测到相机画面移动：强度 ${String.format("%.2f", level)}")
                         }
                     }
                 }
@@ -403,7 +403,7 @@ class MonitoringService : LifecycleService() {
                     .onEach { magnitude ->
                         Log.v("MonitoringService", "Motion event received")
                         serviceScope.launch {
-                            handleEvent(SensorType.ACCELEROMETER, "Physical motion detected: Magnitude $magnitude")
+                            handleEvent(SensorType.ACCELEROMETER, "检测到物理移动：幅度 $magnitude")
                         }
                     }
 
@@ -413,7 +413,7 @@ class MonitoringService : LifecycleService() {
                         _lightLevel.value = lux
                         Log.v("MonitoringService", "Light event received")
                         serviceScope.launch {
-                            handleEvent(SensorType.LIGHT, "Light change detected: $lux lux")
+                            handleEvent(SensorType.LIGHT, "检测到光照变化：$lux lux")
                         }
                     }
 
@@ -423,7 +423,7 @@ class MonitoringService : LifecycleService() {
                 // Significant Motion Monitoring (Ultra-low power wakeups)
                 launch {
                     significantMotionDriver.observeSignificantMotion().collect {
-                        handleEvent(SensorType.ACCELEROMETER, "Significant motion detected (hardware trigger)")
+                        handleEvent(SensorType.ACCELEROMETER, "检测到明显移动（硬件触发）")
                     }
                 }
                 
@@ -484,7 +484,7 @@ class MonitoringService : LifecycleService() {
                     if (_isMonitoring.value && spike > threshold && isRecordingAudio.compareAndSet(false, true)) {
                         Log.i("MonitoringService", "AUDIO TRIGGER (SPIKE): $spike (Threshold: $threshold, Fast: $fastBaseline, Slow: $slowBaseline)")
                         serviceScope.launch {
-                            val eventId = handleEvent(SensorType.MICROPHONE, "Acoustic spike detected: ${spike.toInt()}")
+                            val eventId = handleEvent(SensorType.MICROPHONE, "检测到声音突增：${spike.toInt()}")
                             startAudioRecording(eventId)
                         }
                     } else if (spike > (threshold * 0.5f)) {
@@ -634,7 +634,7 @@ class MonitoringService : LifecycleService() {
     private fun createNotificationChannel() {
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "Monitoring Service",
+            "监测服务",
             NotificationManager.IMPORTANCE_LOW
         )
         val manager = getSystemService(NotificationManager::class.java)
@@ -667,17 +667,17 @@ class MonitoringService : LifecycleService() {
         )
 
         val contentText = if (_isMonitoring.value) {
-            "System is active and monitoring sensors"
+            "系统正在运行并监测传感器"
         } else {
-            "System is idle. Tap START to begin monitoring."
+            "系统处于空闲状态。点击“开始警戒”开始监测。"
         }
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
-            .setContentTitle("Neruppu Security")
+            .setContentTitle("Neruppu 安全监测")
             .setContentText(contentText)
             .setSmallIcon(R.drawable.ic_stat_security)
             .setOngoing(true)
-            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Stop Service", stopPendingIntent)
+            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "停止服务", stopPendingIntent)
             .build()
     }
 

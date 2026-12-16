@@ -30,7 +30,7 @@ class ClearEventsWithPasswordUseCase @Inject constructor(
         val hasPassword = runCatching {
             deletePasswordRepository.hasPassword()
         }.getOrElse {
-            return ClearEventsResult.Error("Unable to read delete password settings.")
+            return ClearEventsResult.Error("无法读取删除密码设置。")
         }
         if (!hasPassword) {
             return ClearEventsResult.MissingPassword
@@ -39,7 +39,7 @@ class ClearEventsWithPasswordUseCase @Inject constructor(
         val passwordValid = runCatching {
             deletePasswordRepository.verifyPassword(password)
         }.getOrElse {
-            return ClearEventsResult.Error("Unable to verify delete password.")
+            return ClearEventsResult.Error("无法验证删除密码。")
         }
         if (!passwordValid) {
             return ClearEventsResult.InvalidPassword
@@ -49,7 +49,7 @@ class ClearEventsWithPasswordUseCase @Inject constructor(
             sensorRepository.clearEvents(deleteFiles = true)
             ClearEventsResult.Success
         }.getOrElse {
-            ClearEventsResult.Error("Failed to clear events.")
+            ClearEventsResult.Error("清除事件失败。")
         }
     }
 }

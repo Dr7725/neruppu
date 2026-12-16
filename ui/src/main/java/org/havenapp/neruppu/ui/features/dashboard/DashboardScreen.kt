@@ -202,7 +202,7 @@ fun ShieldHero(isMonitoring: Boolean, sessionStartTime: Long, lastGuardedTime: L
             val hours = (elapsedMs / MS_PER_HOUR).toInt()
             val minutes = ((elapsedMs / MS_PER_MINUTE) % 60).toInt()
             val startTime = java.text.SimpleDateFormat("hh:mm a", java.util.Locale.getDefault()).format(java.util.Date(sessionStartTime))
-            "$startTime \u00b7 ${hours}h ${minutes}m active"
+            "$startTime \u00b7 已运行 ${hours} 小时 ${minutes} 分钟"
         }
         !isMonitoring && lastGuardedTime > 0 -> {
             val elapsedMs = currentTime - lastGuardedTime
@@ -300,15 +300,15 @@ fun SensorGrid(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             SensorCard(
                 icon = Icons.Default.CameraAlt,
-                name = "Motion",
-                value = if (motionLevel < MOTION_THRESHOLD_LOW) "Low" else if (motionLevel < MOTION_THRESHOLD_MEDIUM) "Medium" else "High",
+                name = "移动",
+                value = if (motionLevel < MOTION_THRESHOLD_LOW) "低" else if (motionLevel < MOTION_THRESHOLD_MEDIUM) "中" else "高",
                 progress = (motionLevel / 100).toFloat().coerceIn(0f, 1f),
                 color = NeruppuOrange,
                 modifier = Modifier.weight(1f)
             )
             SensorCard(
                 icon = Icons.Default.Mic,
-                name = "Sound",
+                name = "声音",
                 value = "${audioLevel.toInt()} RMS",
                 progress = (audioLevel / AUDIO_MAX_RMS).coerceIn(0f, 1f),
                 color = NeruppuBlue,
@@ -319,7 +319,7 @@ fun SensorGrid(
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             SensorCard(
                 icon = Icons.Default.WbSunny,
-                name = "Luminosity",
+                name = "光照",
                 value = "${lightLevel.toInt()} lx",
                 progress = (lightLevel / LIGHT_MAX_LUX).coerceIn(0f, 1f),
                 color = NeruppuAmber,
@@ -327,8 +327,8 @@ fun SensorGrid(
             )
             SensorCard(
                 icon = Icons.Default.OpenWith,
-                name = "Accelerometer",
-                value = if (accelerometerStable) "Stable" else "Moving",
+                name = "加速度计",
+                value = if (accelerometerStable) "稳定" else "移动中",
                 progress = if (accelerometerStable) 0.05f else 0.8f,
                 color = NeruppuGreen,
                 modifier = Modifier.weight(1f)

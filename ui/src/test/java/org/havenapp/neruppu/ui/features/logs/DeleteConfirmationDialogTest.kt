@@ -40,7 +40,7 @@ class DeleteConfirmationDialogTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Clear all events and media?").assertIsDisplayed()
+        composeTestRule.onNodeWithText("清除全部事件和媒体？").assertIsDisplayed()
     }
 
     @Test
@@ -54,6 +54,6 @@ class DeleteConfirmationDialogTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Continue").assertIsDisplayed()
+        composeTestRule.onNodeWithText("继续").assertIsDisplayed()
     }
 }

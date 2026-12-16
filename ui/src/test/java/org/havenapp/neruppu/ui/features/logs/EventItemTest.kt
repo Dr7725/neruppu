@@ -40,13 +40,13 @@ class EventItemTest {
                 EventItem(
                     event = Event(
                         sensorType = SensorType.CAMERA_MOTION,
-                        description = "Motion detected"
+                        description = "检测到移动"
                     )
                 )
             }
         }
 
-        composeTestRule.onNodeWithText("Motion detected").assertIsDisplayed()
+        composeTestRule.onNodeWithText("检测到移动").assertIsDisplayed()
     }
 
     @Test
@@ -56,12 +56,12 @@ class EventItemTest {
                 EventItem(
                     event = Event(
                         sensorType = SensorType.MICROPHONE,
-                        description = "Loud noise burst"
+                        description = "突发大声响"
                     )
                 )
             }
         }
 
-        composeTestRule.onNodeWithText("Loud noise burst").assertIsDisplayed()
+        composeTestRule.onNodeWithText("突发大声响").assertIsDisplayed()
     }
 }

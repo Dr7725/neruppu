@@ -58,7 +58,7 @@ class TelegramApiClient @Inject constructor(
             setBody(MultiPartFormDataContent(formData))
         }
         if (response.status.value !in 200..299) {
-            error("Telegram sendMessage failed: ${response.status}")
+            error("Telegram 发送消息失败：${response.status}")
         }
     }
 
@@ -75,7 +75,7 @@ class TelegramApiClient @Inject constructor(
             setBody(MultiPartFormDataContent(formData))
         }
         if (response.status.value !in 200..299) {
-            error("Telegram sendPhoto failed: ${response.status}")
+            error("Telegram 发送照片失败：${response.status}")
         }
     }
 
@@ -92,7 +92,7 @@ class TelegramApiClient @Inject constructor(
             setBody(MultiPartFormDataContent(formData))
         }
         if (response.status.value !in 200..299) {
-            error("Telegram sendAudio failed: ${response.status}")
+            error("Telegram 发送音频失败：${response.status}")
         }
     }
 
@@ -109,13 +109,13 @@ class TelegramApiClient @Inject constructor(
             }
             setBody(MultiPartFormDataContent(formData))
         }
-        if (response.status.value !in 200..299) error("Telegram sendVoice failed: ${response.status}")
+        if (response.status.value !in 200..299) error("Telegram 发送语音失败：${response.status}")
     }
 
     suspend fun testConnection(): Result<Unit> = runCatching {
         val response: HttpResponse = client.get("$baseUrl/getMe")
         if (response.status.value !in 200..299) {
-            error("Telegram connection failed: ${response.status}")
+            error("Telegram 连接失败：${response.status}")
         }
     }
 }

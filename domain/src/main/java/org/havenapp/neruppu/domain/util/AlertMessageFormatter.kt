@@ -28,6 +28,6 @@ object AlertMessageFormatter {
 
     fun format(payload: AlertPayload): String {
         val time = TIME_FORMATTER.format(Instant.ofEpochMilli(payload.timestamp))
-        return "[Neruppu] Security Alert: ${payload.message} at $time"
+        return "[Neruppu] 安全警报：${payload.message}，时间 $time"
     }
 }

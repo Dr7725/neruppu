@@ -65,7 +65,7 @@ class LogsScreenTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Events").assertIsDisplayed()
+        composeTestRule.onNodeWithText("事件记录").assertIsDisplayed()
     }
 
     @Test
@@ -76,7 +76,7 @@ class LogsScreenTest {
             }
         }
 
-        composeTestRule.onNodeWithContentDescription("Clear all").assertIsDisplayed()
+        composeTestRule.onNodeWithContentDescription("全部清除").assertIsDisplayed()
     }
 
     @Test
@@ -87,9 +87,9 @@ class LogsScreenTest {
             }
         }
 
-        composeTestRule.onNodeWithText("All").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Motion").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Sound").assertIsDisplayed()
-        composeTestRule.onNodeWithText("Light").assertIsDisplayed()
+        composeTestRule.onNodeWithText("全部").assertIsDisplayed()
+        composeTestRule.onNodeWithText("移动").assertIsDisplayed()
+        composeTestRule.onNodeWithText("声音").assertIsDisplayed()
+        composeTestRule.onNodeWithText("光照").assertIsDisplayed()
     }
 }

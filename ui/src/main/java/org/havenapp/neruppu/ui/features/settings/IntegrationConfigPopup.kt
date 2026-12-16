@@ -43,7 +43,7 @@ data class TestStatus(
 )
 
 enum class IntegrationType {
-    TELEGRAM, MATRIX
+    TELEGRAM
 }
 
 data class IntegrationField(
@@ -83,8 +83,7 @@ fun IntegrationConfigPopup(
         title = {
             Text(
                 text = when (integrationType) {
-                    IntegrationType.TELEGRAM -> "Telegram Alerts"
-                    IntegrationType.MATRIX -> "Matrix Alerts"
+                    IntegrationType.TELEGRAM -> "Telegram 提醒"
                 },
                 style = MaterialTheme.typography.headlineSmall,
                 color = TextPrimary
@@ -124,7 +123,7 @@ fun IntegrationConfigPopup(
                         shape = RoundedCornerShape(8.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = NeruppuOrange)
                     ) {
-                        Text("Save Config", fontWeight = FontWeight.SemiBold)
+                        Text("保存配置", fontWeight = FontWeight.SemiBold)
                     }
 
                     OutlinedButton(
@@ -142,7 +141,7 @@ fun IntegrationConfigPopup(
                                 strokeWidth = 2.dp
                             )
                         } else {
-                            Text("Test", fontWeight = FontWeight.SemiBold)
+                            Text("测试连接", fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -162,7 +161,7 @@ fun IntegrationConfigPopup(
                                 strokeWidth = 2.dp
                             )
                         } else {
-                            Text("Send Mock Message", fontWeight = FontWeight.SemiBold)
+                            Text("发送测试消息", fontWeight = FontWeight.SemiBold)
                         }
                     }
                 }
@@ -186,7 +185,7 @@ fun IntegrationConfigPopup(
                         )
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(
-                            text = if (status.success) "Connection successful" else status.error ?: "Connection failed",
+                            text = if (status.success) "连接成功" else status.error ?: "连接失败",
                             style = MaterialTheme.typography.bodySmall,
                             color = if (status.success) NeruppuGreen else NeruppuRed,
                             fontWeight = FontWeight.Medium
@@ -206,7 +205,7 @@ fun IntegrationConfigPopup(
         },
         confirmButton = {
             TextButton(onClick = onDismiss) {
-                Text("Close", color = TextSecondary)
+                Text("关闭", color = TextSecondary)
             }
         },
         containerColor = Color.White,

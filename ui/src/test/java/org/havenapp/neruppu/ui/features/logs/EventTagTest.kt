@@ -36,21 +36,21 @@ class EventTagTest {
     fun TC_LOGS_UI_04_activeEventTagIsDisplayed() {
         composeTestRule.setContent {
             MaterialTheme {
-                EventTag(text = "All", active = true, onClick = {})
+                EventTag(text = "全部", active = true, onClick = {})
             }
         }
 
-        composeTestRule.onNodeWithText("All").assertIsDisplayed()
+        composeTestRule.onNodeWithText("全部").assertIsDisplayed()
     }
 
     @Test
     fun TC_LOGS_UI_05_inactiveEventTagIsDisplayed() {
         composeTestRule.setContent {
             MaterialTheme {
-                EventTag(text = "Motion", active = false, onClick = {})
+                EventTag(text = "移动", active = false, onClick = {})
             }
         }
 
-        composeTestRule.onNodeWithText("Motion").assertIsDisplayed()
+        composeTestRule.onNodeWithText("移动").assertIsDisplayed()
     }
 }

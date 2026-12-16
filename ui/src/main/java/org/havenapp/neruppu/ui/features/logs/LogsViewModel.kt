@@ -62,7 +62,7 @@ class LogsViewModel @Inject constructor(
                 LogsDeleteUiState(
                     showPasswordDialog = false,
                     deleteMessage = LogsDeleteMessage.Error(
-                        "Set a delete password in Settings before clearing events."
+                        "请先在设置中设置删除密码，再清除事件。"
                     )
                 )
             }
@@ -87,10 +87,10 @@ class LogsViewModel @Inject constructor(
                 deleteMessage = when (result) {
                     ClearEventsResult.Success -> LogsDeleteMessage.Success
                     ClearEventsResult.MissingPassword -> LogsDeleteMessage.Error(
-                        "Set a delete password in Settings before clearing events."
+                        "请先在设置中设置删除密码，再清除事件。"
                     )
                     ClearEventsResult.InvalidPassword -> LogsDeleteMessage.Error(
-                        "Password is incorrect."
+                        "密码不正确。"
                     )
                     is ClearEventsResult.Error -> LogsDeleteMessage.Error(result.message)
                 }

@@ -108,7 +108,7 @@ fun LogsScreen(
         val message = deleteState.deleteMessage ?: return@LaunchedEffect
         snackbarHostState.showSnackbar(
             message = when (message) {
-                LogsDeleteMessage.Success -> "Events and media cleared"
+                LogsDeleteMessage.Success -> "事件和媒体已清除"
                 is LogsDeleteMessage.Error -> message.text
             },
             duration = SnackbarDuration.Short
@@ -126,11 +126,11 @@ fun LogsScreen(
                 .fillMaxSize()
                 .padding(bottom = 4.dp)
         ) {
-            ScreenHeader(title = "Events") {
+            ScreenHeader(title = "事件记录") {
                 IconButton(onClick = { showDeleteDialog = true }) {
                     Icon(
                         Icons.Default.DeleteSweep,
-                        contentDescription = "Clear all",
+                        contentDescription = "全部清除",
                         tint = TextSecondary,
                         modifier = Modifier.size(24.dp)
                     )
@@ -172,10 +172,10 @@ fun LogsScreen(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                EventTag("All", active = selectedFilter == "All", onClick = { viewModel.setFilter("All") })
-                EventTag("Motion", active = selectedFilter == "Motion", onClick = { viewModel.setFilter("Motion") })
-                EventTag("Sound", active = selectedFilter == "Sound", onClick = { viewModel.setFilter("Sound") })
-                EventTag("Light", active = selectedFilter == "Light", onClick = { viewModel.setFilter("Light") })
+                EventTag("全部", active = selectedFilter == "All", onClick = { viewModel.setFilter("All") })
+                EventTag("移动", active = selectedFilter == "Motion", onClick = { viewModel.setFilter("Motion") })
+                EventTag("声音", active = selectedFilter == "Sound", onClick = { viewModel.setFilter("Sound") })
+                EventTag("光照", active = selectedFilter == "Light", onClick = { viewModel.setFilter("Light") })
             }
 
             LazyColumn(
@@ -215,14 +215,14 @@ fun LogsScreen(
                                 )
                                 Spacer(modifier = Modifier.height(24.dp))
                                 Text(
-                                    "No events recorded",
+                                    "暂无事件记录",
                                     style = MaterialTheme.typography.titleMedium,
                                     color = TextPrimary,
                                     fontWeight = FontWeight.SemiBold
                                 )
                                 Spacer(modifier = Modifier.height(8.dp))
                                 Text(
-                                    "When sensors are triggered during monitoring, events will be listed here.",
+                                    "监测期间传感器被触发时，事件会显示在这里。",
                                     style = MaterialTheme.typography.bodyMedium,
                                     color = TextSecondary,
                                     textAlign = androidx.compose.ui.text.style.TextAlign.Center,
@@ -304,10 +304,12 @@ fun EventItem(event: Event) {
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = when(event.sensorType) {
-                        SensorType.CAMERA_MOTION -> "Motion detected"
-                        SensorType.MICROPHONE -> "Loud noise burst"
-                        SensorType.LIGHT -> "Light change"
-                        else -> event.sensorType.name
+                        SensorType.CAMERA_MOTION -> "检测到移动"
+                        SensorType.MICROPHONE -> "突发大声响"
+                        SensorType.LIGHT -> "光照变化"
+                        SensorType.ACCELEROMETER -> "检测到物理移动"
+                        SensorType.BAROMETER -> "气压变化"
+                        SensorType.POWER -> "电源事件"
                     },
                     color = TextPrimary,
                     style = MaterialTheme.typography.bodyLarge,
@@ -352,7 +354,7 @@ fun EventItem(event: Event) {
             if (mediaExists && event.mediaUri != null) {
                 Image(
                     painter = rememberAsyncImagePainter(event.mediaUri),
-                    contentDescription = "Event Photo",
+                    contentDescription = "事件照片",
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(200.dp)
@@ -362,7 +364,7 @@ fun EventItem(event: Event) {
                 )
                 Spacer(modifier = Modifier.height(12.dp))
             } else if (event.mediaUri != null && event.uploadStatus == UploadStatus.UPLOADED && !mediaExists) {
-                DeletedMediaPlaceholder("Image uploaded and deleted locally")
+                DeletedMediaPlaceholder("图片已上传并从本地删除")
                 Spacer(modifier = Modifier.height(12.dp))
             }
 
@@ -370,7 +372,7 @@ fun EventItem(event: Event) {
                 AudioPlayer(uriString = event.audioUri!!)
                 Spacer(modifier = Modifier.height(12.dp))
             } else if (event.audioUri != null && event.uploadStatus == UploadStatus.UPLOADED && !audioExists) {
-                DeletedMediaPlaceholder("Audio uploaded and deleted locally")
+                DeletedMediaPlaceholder("音频已上传并从本地删除")
                 Spacer(modifier = Modifier.height(12.dp))
             }
 
@@ -380,10 +382,10 @@ fun EventItem(event: Event) {
             }
 
             val detailMeta = when(event.sensorType) {
-                SensorType.CAMERA_MOTION -> "High confidence motion detected via CameraX analysis."
-                SensorType.MICROPHONE -> "Sound level exceeded threshold."
-                SensorType.LIGHT -> "Ambient light shifted significantly."
-                else -> "Sensor trigger event."
+                SensorType.CAMERA_MOTION -> "CameraX 分析检测到高置信度移动。"
+                SensorType.MICROPHONE -> "声音强度超过阈值。"
+                SensorType.LIGHT -> "环境光发生明显变化。"
+                else -> "传感器触发事件。"
             }
             Text(detailMeta, color = TextSecondary, style = MaterialTheme.typography.bodySmall)
 
@@ -393,12 +395,12 @@ fun EventItem(event: Event) {
                         if (event.mediaUri != null) {
                             Icon(Icons.Default.Image, null, modifier = Modifier.size(14.dp), tint = NeruppuOrange)
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Photo", color = TextSecondary, style = MaterialTheme.typography.bodySmall)
+                            Text("照片", color = TextSecondary, style = MaterialTheme.typography.bodySmall)
                         }
                         if (event.audioUri != null) {
                             Icon(Icons.Default.AudioFile, null, modifier = Modifier.size(14.dp), tint = NeruppuBlue)
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Audio", color = TextSecondary, style = MaterialTheme.typography.bodySmall)
+                            Text("音频", color = TextSecondary, style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }
@@ -407,14 +409,14 @@ fun EventItem(event: Event) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.Schedule, null, modifier = Modifier.size(14.dp), tint = NeruppuAmber)
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Pending upload", color = TextSecondary, style = MaterialTheme.typography.bodySmall)
+                            Text("等待上传", color = TextSecondary, style = MaterialTheme.typography.bodySmall)
                         }
                     }
                     UploadStatus.UPLOADED -> {
                         val targetText = when (event.uploadTarget) {
-                            "TELEGRAM" -> "Uploaded to Telegram"
-                            "MATRIX" -> "Uploaded to Matrix"
-                            else -> "Uploaded"
+                            "TELEGRAM" -> "已上传至 Telegram"
+                            "MATRIX" -> "已上传至 Matrix"
+                            else -> "已上传"
                         }
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.CloudDone, null, modifier = Modifier.size(14.dp), tint = NeruppuGreen)
@@ -426,7 +428,7 @@ fun EventItem(event: Event) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.Error, null, modifier = Modifier.size(14.dp), tint = NeruppuRed)
                             Spacer(modifier = Modifier.width(4.dp))
-                            Text("Upload failed", color = TextSecondary, style = MaterialTheme.typography.bodySmall)
+                            Text("上传失败", color = TextSecondary, style = MaterialTheme.typography.bodySmall)
                         }
                     }
                 }
@@ -592,7 +594,7 @@ fun DeleteConfirmationDialog(
         onDismissRequest = onDismiss,
         title = {
             Text(
-                "Clear all events and media?",
+                "清除全部事件和媒体？",
                 style = MaterialTheme.typography.headlineSmall,
                 color = TextPrimary
             )
@@ -600,12 +602,12 @@ fun DeleteConfirmationDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    "This will permanently remove all recorded security events and their media files from this device.",
+                    "这将永久删除此设备上记录的全部安全事件及其媒体文件。",
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextSecondary
                 )
                 Text(
-                    "A configured delete password must be verified before anything is removed.",
+                    "删除前必须先验证已设置的删除密码。",
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextPrimary
                 )
@@ -617,12 +619,12 @@ fun DeleteConfirmationDialog(
                 colors = ButtonDefaults.buttonColors(containerColor = NeruppuRed),
                 shape = RoundedCornerShape(8.dp)
             ) {
-                Text("Continue", fontWeight = FontWeight.Bold)
+                Text("继续", fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
             TextButton(onClick = onDismiss) {
-                Text("Cancel", color = TextSecondary)
+                Text("取消", color = TextSecondary)
             }
         },
         containerColor = Color.White,
@@ -642,7 +644,7 @@ fun DeletePasswordDialog(
         onDismissRequest = if (isLoading) { {} } else onDismiss,
         title = {
             Text(
-                "Verify delete password",
+                "验证删除密码",
                 style = MaterialTheme.typography.headlineSmall,
                 color = TextPrimary
             )
@@ -650,14 +652,14 @@ fun DeletePasswordDialog(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
-                    "Enter the delete password to remove all events and media files.",
+                    "输入删除密码以删除全部事件和媒体文件。",
                     style = MaterialTheme.typography.bodyMedium,
                     color = TextSecondary
                 )
                 OutlinedTextField(
                     value = password,
                     onValueChange = onPasswordChange,
-                    label = { Text("Delete password", color = TextSecondary) },
+                    label = { Text("删除密码", color = TextSecondary) },
                     singleLine = true,
                     enabled = !isLoading,
                     visualTransformation = PasswordVisualTransformation(),
@@ -690,7 +692,7 @@ fun DeletePasswordDialog(
                     )
                     Spacer(modifier = Modifier.width(8.dp))
                 }
-                Text("Clear All", fontWeight = FontWeight.Bold)
+                Text("全部清除", fontWeight = FontWeight.Bold)
             }
         },
         dismissButton = {
@@ -698,7 +700,7 @@ fun DeletePasswordDialog(
                 onClick = onDismiss,
                 enabled = !isLoading
             ) {
-                Text("Cancel", color = TextSecondary)
+                Text("取消", color = TextSecondary)
             }
         },
         containerColor = Color.White,

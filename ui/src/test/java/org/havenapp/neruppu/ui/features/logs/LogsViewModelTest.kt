@@ -88,7 +88,7 @@ class LogsViewModelTest {
         assertFalse(viewModel.deleteState.value.showPasswordDialog)
         assertTrue(viewModel.deleteState.value.deleteMessage is LogsDeleteMessage.Error)
         assertEquals(
-            "Set a delete password in Settings before clearing events.",
+            "请先在设置中设置删除密码，再清除事件。",
             (viewModel.deleteState.value.deleteMessage as LogsDeleteMessage.Error).text
         )
     }
@@ -114,7 +114,7 @@ class LogsViewModelTest {
         assertFalse(viewModel.deleteState.value.isDeleting)
         assertTrue(viewModel.deleteState.value.deleteMessage is LogsDeleteMessage.Error)
         assertEquals(
-            "Password is incorrect.",
+            "密码不正确。",
             (viewModel.deleteState.value.deleteMessage as LogsDeleteMessage.Error).text
         )
     }

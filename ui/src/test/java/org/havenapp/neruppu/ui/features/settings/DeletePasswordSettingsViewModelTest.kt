@@ -63,7 +63,7 @@ class DeletePasswordSettingsViewModelTest {
         advanceUntilIdle()
 
         assertTrue(viewModel.uiState.value.hasPassword)
-        assertEquals("Delete password set", viewModel.uiState.value.successMessage)
+        assertEquals("删除密码已设置", viewModel.uiState.value.successMessage)
         verify { deletePasswordRepository.setPassword("new") }
     }
 
@@ -73,7 +73,7 @@ class DeletePasswordSettingsViewModelTest {
         advanceUntilIdle()
 
         assertFalse(viewModel.uiState.value.hasPassword)
-        assertTrue(viewModel.uiState.value.errorMessage?.contains("Passwords do not match") == true)
+        assertTrue(viewModel.uiState.value.errorMessage?.contains("两次输入的密码不一致") == true)
     }
 
     @Test
@@ -87,7 +87,7 @@ class DeletePasswordSettingsViewModelTest {
         advanceUntilIdle()
 
         assertTrue(viewModel.uiState.value.hasPassword)
-        assertEquals("Password changed", viewModel.uiState.value.successMessage)
+        assertEquals("密码已修改", viewModel.uiState.value.successMessage)
         verify { deletePasswordRepository.setPassword("new") }
     }
 
@@ -102,7 +102,7 @@ class DeletePasswordSettingsViewModelTest {
         advanceUntilIdle()
 
         assertFalse(viewModel.uiState.value.hasPassword)
-        assertEquals("Delete password removed", viewModel.uiState.value.successMessage)
+        assertEquals("删除密码已移除", viewModel.uiState.value.successMessage)
         verify { deletePasswordRepository.removePassword("old") }
     }
 }

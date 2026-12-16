@@ -78,7 +78,7 @@ class ClearEventsWithPasswordUseCaseTest {
         val result = useCase.execute("any")
 
         assertTrue(result is ClearEventsResult.Error)
-        assertEquals("Unable to read delete password settings.", (result as ClearEventsResult.Error).message)
+        assertEquals("无法读取删除密码设置。", (result as ClearEventsResult.Error).message)
         assertFalse(sensorRepository.clearCalled)
     }
 
@@ -91,7 +91,7 @@ class ClearEventsWithPasswordUseCaseTest {
         val result = useCase.execute("correct")
 
         assertTrue(result is ClearEventsResult.Error)
-        assertEquals("Failed to clear events.", (result as ClearEventsResult.Error).message)
+        assertEquals("清除事件失败。", (result as ClearEventsResult.Error).message)
     }
 
     private class FakeDeletePasswordRepository(

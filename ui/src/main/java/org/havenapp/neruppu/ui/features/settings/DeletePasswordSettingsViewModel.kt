@@ -51,17 +51,17 @@ class DeletePasswordSettingsViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null, successMessage = null) }
             if (newPassword != confirmPassword) {
-                _uiState.update { it.copy(isLoading = false, errorMessage = "Passwords do not match") }
+                _uiState.update { it.copy(isLoading = false, errorMessage = "两次输入的密码不一致") }
                 onComplete(false)
                 return@launch
             }
             if (newPassword.isBlank()) {
-                _uiState.update { it.copy(isLoading = false, errorMessage = "Password cannot be empty") }
+                _uiState.update { it.copy(isLoading = false, errorMessage = "密码不能为空") }
                 onComplete(false)
                 return@launch
             }
             deletePasswordRepository.setPassword(newPassword)
-            _uiState.update { it.copy(isLoading = false, hasPassword = true, successMessage = "Delete password set") }
+            _uiState.update { it.copy(isLoading = false, hasPassword = true, successMessage = "删除密码已设置") }
             onComplete(true)
         }
     }
@@ -70,17 +70,17 @@ class DeletePasswordSettingsViewModel @Inject constructor(
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, errorMessage = null, successMessage = null) }
             if (!_uiState.value.hasPassword || !deletePasswordRepository.verifyPassword(oldPassword)) {
-                _uiState.update { it.copy(isLoading = false, errorMessage = "Invalid old password") }
+                _uiState.update { it.copy(isLoading = false, errorMessage = "当前密码不正确") }
                 onComplete(false)
                 return@launch
             }
             if (newPassword != confirmPassword) {
-                _uiState.update { it.copy(isLoading = false, errorMessage = "New passwords do not match") }
+                _uiState.update { it.copy(isLoading = false, errorMessage = "两次输入的新密码不一致") }
                 onComplete(false)
                 return@launch
             }
             deletePasswordRepository.setPassword(newPassword)
-            _uiState.update { it.copy(isLoading = false, successMessage = "Password changed") }
+            _uiState.update { it.copy(isLoading = false, successMessage = "密码已修改") }
             onComplete(true)
         }
     }
@@ -90,9 +90,9 @@ class DeletePasswordSettingsViewModel @Inject constructor(
             _uiState.update { it.copy(isLoading = true, errorMessage = null, successMessage = null) }
             val success = deletePasswordRepository.removePassword(oldPassword)
             if (success) {
-                _uiState.update { it.copy(isLoading = false, hasPassword = false, successMessage = "Delete password removed") }
+                _uiState.update { it.copy(isLoading = false, hasPassword = false, successMessage = "删除密码已移除") }
             } else {
-                _uiState.update { it.copy(isLoading = false, errorMessage = "Invalid password") }
+                _uiState.update { it.copy(isLoading = false, errorMessage = "密码不正确") }
             }
             onComplete(success)
         }

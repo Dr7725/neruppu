@@ -21,10 +21,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
-import io.mockk.every
-import io.mockk.mockk
-import io.mockk.coEvery
-import kotlinx.coroutines.flow.MutableStateFlow
 import org.havenapp.neruppu.domain.model.AlertTarget
 import org.havenapp.neruppu.domain.repository.AlertTargetRepository
 import org.havenapp.neruppu.domain.repository.DeletePasswordRepository
@@ -64,12 +60,6 @@ class SettingsScreenTest {
                         alertTargetRepository = FakeAlertTargetRepository(),
                         alertTransport = FakeAlertTransport()
                     ),
-                    matrixViewModel = MatrixSettingsViewModel(
-                        configRepository = FakeMatrixConfigRepository(),
-                        telegramConfigRepository = FakeTelegramConfigRepository(),
-                        alertTargetRepository = FakeAlertTargetRepository(),
-                        alertTransport = FakeAlertTransport()
-                    ),
                     deletePasswordViewModel = DeletePasswordSettingsViewModel(
                         deletePasswordRepository = FakeDeletePasswordRepository()
                     )
@@ -77,7 +67,7 @@ class SettingsScreenTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Settings").assertIsDisplayed()
+        composeTestRule.onNodeWithText("设置").assertIsDisplayed()
     }
 
     @Test
@@ -105,12 +95,6 @@ class SettingsScreenTest {
                         alertTargetRepository = FakeAlertTargetRepository(),
                         alertTransport = FakeAlertTransport()
                     ),
-                    matrixViewModel = MatrixSettingsViewModel(
-                        configRepository = FakeMatrixConfigRepository(),
-                        telegramConfigRepository = FakeTelegramConfigRepository(),
-                        alertTargetRepository = FakeAlertTargetRepository(),
-                        alertTransport = FakeAlertTransport()
-                    ),
                     deletePasswordViewModel = DeletePasswordSettingsViewModel(
                         deletePasswordRepository = FakeDeletePasswordRepository()
                     )
@@ -118,7 +102,7 @@ class SettingsScreenTest {
             }
         }
 
-        composeTestRule.onNodeWithText("Motion detection").assertIsDisplayed()
+        composeTestRule.onNodeWithText("移动检测").assertIsDisplayed()
     }
 }
 

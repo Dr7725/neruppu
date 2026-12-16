@@ -37,15 +37,15 @@ class SettingRowTest {
             MaterialTheme {
                 SettingRow(
                     icon = Icons.Default.CameraAlt,
-                    label = "Motion detection",
-                    subLabel = "CameraX analysis",
+                    label = "移动检测",
+                    subLabel = "CameraX 分析",
                     checked = true,
                     onCheckedChange = {}
                 )
             }
         }
 
-        composeTestRule.onNodeWithText("Motion detection").assertIsDisplayed()
-        composeTestRule.onNodeWithText("CameraX analysis").assertIsDisplayed()
+        composeTestRule.onNodeWithText("移动检测").assertIsDisplayed()
+        composeTestRule.onNodeWithText("CameraX 分析").assertIsDisplayed()
     }
 }
